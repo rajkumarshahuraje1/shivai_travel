@@ -1,0 +1,100 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-suv",
+      "description": "Premium White Toyota Innova Crysta",
+      "imageUrl": "https://docs.google.com/uc?export=download&id=1FHFOvf7k39ZrYUrq67lXHXtCs6G-j19m",
+      "imageHint": "white suv"
+    },
+    {
+      "id": "fleet-sedan",
+      "description": "Executive White Sedan car",
+      "imageUrl": "https://docs.google.com/uc?export=download&id=1U4Ayb4mMBd_XDQRSBaz22skKBC2jrBS4",
+      "imageHint": "white sedan"
+    },
+    {
+      "id": "fleet-innova",
+      "description": "Luxury Toyota Innova Crysta White",
+      "imageUrl": "https://docs.google.com/uc?export=download&id=1qN7u59ptABvNhJa5ZhsNTC4xgQ9pv69T",
+      "imageHint": "white suv"
+    },
+    {
+      "id": "fleet-fortuner",
+      "description": "Premium Toyota Fortuner SUV White",
+      "imageUrl": "https://docs.google.com/uc?export=download&id=1RWIBa_YQaf8tJQLDWxunnqmp3IA98g-7",
+      "imageHint": "white suv"
+    },
+    {
+      "id": "fleet-ertiga",
+      "description": "Maruti Suzuki Ertiga MUV White",
+      "imageUrl": "https://docs.google.com/uc?export=download&id=17i7Q8pQXkNj3Z6b8T6I8xjW9YOivlfMG",
+      "imageHint": "white ertiga"
+    },
+    {
+      "id": "fleet-tempo",
+      "description": "Luxury Tempo Traveller 12 Seater White",
+      "imageUrl": "https://docs.google.com/uc?export=download&id=1bfDUG55t08UI7_oxGA6hYZCO7NPS1xwx",
+      "imageHint": "white van"
+    },
+    {
+      "id": "dest-goa",
+      "description": "Beach in Goa",
+      "imageUrl": "https://picsum.photos/seed/goa-india-beach/600/400",
+      "imageHint": "goa beach"
+    },
+    {
+      "id": "dest-mumbai",
+      "description": "Gateway of India Mumbai",
+      "imageUrl": "https://picsum.photos/seed/mumbai-gateway-india/600/400",
+      "imageHint": "mumbai gateway"
+    },
+    {
+      "id": "dest-delhi",
+      "description": "Red Fort Delhi",
+      "imageUrl": "https://picsum.photos/seed/delhi-red-fort/600/400",
+      "imageHint": "delhi monument"
+    },
+    {
+      "id": "dest-jaipur",
+      "description": "Hawa Mahal Jaipur",
+      "imageUrl": "https://picsum.photos/seed/jaipur-hawa-mahal/600/400",
+      "imageHint": "jaipur palace"
+    },
+    {
+      "id": "dest-manali",
+      "description": "Snowy mountains in Manali",
+      "imageUrl": "https://picsum.photos/seed/manali-snow-mountains/600/400",
+      "imageHint": "manali mountains"
+    },
+    {
+      "id": "dest-ladakh",
+      "description": "High mountain pass in Ladakh",
+      "imageUrl": "https://picsum.photos/seed/ladakh-himalayas/600/400",
+      "imageHint": "ladakh landscape"
+    },
+    {
+      "id": "dest-kerala",
+      "description": "Backwaters of Kerala",
+      "imageUrl": "https://picsum.photos/seed/kerala-backwaters-boat/600/400",
+      "imageHint": "kerala backwaters"
+    },
+    {
+      "id": "dest-rishikesh",
+      "description": "Ganges river in Rishikesh",
+      "imageUrl": "https://picsum.photos/seed/rishikesh-ganges-river/600/400",
+      "imageHint": "rishikesh river"
+    },
+    {
+      "id": "dest-ooty",
+      "description": "Tea gardens in Ooty",
+      "imageUrl": "https://picsum.photos/seed/ooty-tea-gardens/600/400",
+      "imageHint": "ooty hills"
+    },
+    {
+      "id": "dest-varanasi",
+      "description": "Ghats of Varanasi",
+      "imageUrl": "https://picsum.photos/seed/varanasi-ghats-india/600/400",
+      "imageHint": "varanasi ghats"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a registered user of the Shiva Travels platform, storing their profile information and administrative roles.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The full name of the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the user, used for login.",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string",
+          "description": "The phone number of the user."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the user account was created.",
+          "format": "date-time"
+        },
+        "isAdmin": {
+          "type": "boolean",
+          "description": "Indicates if the user has administrative privileges."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "phone",
+        "createdAt",
+        "isAdmin"
+      ]
+    },
+    "Booking": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Booking",
+      "type": "object",
+      "description": "Represents a car booking made by a user for travel services.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Booking entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who made this booking."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the customer for this booking."
+        },
+        "phone": {
+          "type": "string",
+          "description": "The phone number of the customer for this booking."
+        },
+        "pickupLocation": {
+          "type": "string",
+          "description": "The location where the vehicle will pick up the customer."
+        },
+        "dropLocation": {
+          "type": "string",
+          "description": "The location where the vehicle will drop off the customer."
+        },
+        "travelDate": {
+          "type": "string",
+          "description": "The scheduled date for the travel.",
+          "format": "date"
+        },
+        "vehicleType": {
+          "type": "string",
+          "description": "The type of vehicle requested for the booking."
+        },
+        "bookingStatus": {
+          "type": "string",
+          "description": "The current status of the booking (Pending, Confirmed, Completed)."
+        },
+        "driverName": {
+          "type": "string",
+          "description": "Assigned driver name."
+        },
+        "driverPhone": {
+          "type": "string",
+          "description": "Assigned driver contact."
+        },
+        "assignedVehicleNo": {
+          "type": "string",
+          "description": "Assigned vehicle plate number."
+        },
+        "assignedVehicleType": {
+          "type": "string",
+          "description": "Actual vehicle dispatched."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the booking was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "phone",
+        "pickupLocation",
+        "dropLocation",
+        "travelDate",
+        "vehicleType",
+        "bookingStatus",
+        "createdAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profile information."
+        }
+      },
+      {
+        "path": "/users/{userId}/bookings/{bookingId}",
+        "definition": {
+          "entityName": "Booking",
+          "schema": {
+            "$ref": "#/backend/entities/Booking"
+          },
+          "description": "User-specific bookings."
+        }
+      }
+    ]
+  }
+}

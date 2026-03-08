@@ -1,0 +1,93 @@
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * SHIVA TRAVELS - SECURITY RULES
+     * 
+     * Dual-access model: 
+     * 1. User-Ownership for private data (profiles and bookings).
+     * 2. Role-Based Access Control (RBAC) for administrative management.
+     */
+
+    // --- GLOBAL HELPER FUNCTIONS ---
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+
+    // --- COLLECTION RULES ---
+
+    /**
+     * @path /users/{userId}
+     * Owners can read/write their profile. Admins can manage all.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    /**
+     * @path /roles_admin/{userId}
+     * Users can check their own role status.
+     * The specific admin email can initialize their own role document.
+     * Existing admins can manage all roles.
+     */
+    match /roles_admin/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin() || (isOwner(userId) && request.auth.token.email == "rajkumarshahuraje143@gmail.com");
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    /**
+     * @path /users/{userId}/bookings/{bookingId}
+     * Owners can manage their bookings. Admins have global access.
+     */
+    match /users/{userId}/bookings/{bookingId} {
+      allow get, list: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if (isOwner(userId) || isAdmin()) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isAdmin();
+    }
+
+    /**
+     * @path /bookings (Collection Group)
+     * Allows Admin dashboard to query all bookings across the database.
+     */
+    match /{path=**}/bookings/{bookingId} {
+      allow read: if isAdmin();
+    }
+
+    /**
+     * @path /vehicles/{vehicleId}
+     * Publicly readable for booking, admin-only writes.
+     */
+    match /vehicles/{vehicleId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    /**
+     * @path /drivers/{driverId}
+     * Publicly readable for browsing, admin-only writes.
+     */
+    match /drivers/{driverId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}
